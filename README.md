@@ -1,8 +1,14 @@
 # Re-Volt AutoSplitter for LiveSplit
 
-This branch updates [DVark09's splitter](https://github.com/DVark09/ReVoltAutoSplitter) for **RVGL 23.1030a1 Win64**. The installation instructions below apply to this fork. The archived upstream instructions further down describe the older automatic installation.
+DVark09's Re-Volt autosplitter supports **RVGL 23.1030a1 Win64**.
 
-## Install this branch
+## Activate in LiveSplit
+
+Open **Edit Splits**, enter **Re-Volt** as the game name, then click **Activate** and **Settings**. Select your category from the table below. Use **Game Time** for load removal.
+
+LiveSplit downloads the main script from [DVark09/ReVoltAutoSplitter on master](https://github.com/DVark09/ReVoltAutoSplitter/blob/master/Files/rvgl.asl). To test a change before it reaches master, or to use the custom arena script, follow the manual steps below. Run only one splitter at a time.
+
+## Manual installation
 
 1. Use GitHub's **Download raw file** button to save [rvgl.asl](Files/rvgl.asl). For a custom arena use [rvgl_custom.asl](Files/rvgl_custom.asl).
 2. Open your splits in LiveSplit. If a Re-Volt autosplitter is active in **Edit Splits**, deactivate it to prevent duplicate splits.
@@ -18,7 +24,7 @@ This branch updates [DVark09's splitter](https://github.com/DVark09/ReVoltAutoSp
 | Stunt Arena | Stunt Arena only | One split on the final star. |
 | Custom arena | rvgl_custom.asl with Stunt Arena | One split at the arena total, or one star earlier with Max-1 Stars. |
 
-Start from the menu with LiveSplit reset. The timer starts when a track finishes loading. Avoid loading other tracks or replays while waiting to start. The older preset ZIPs are unchanged. Use the ASL file from this branch even if you load a preset.
+Start from the menu with LiveSplit reset. The timer starts when a track finishes loading. Avoid loading other tracks or replays while waiting to start. The older preset ZIPs are unchanged. When installing manually, use the current ASL file even if you load a preset.
 
 All Cups resets on returning to the menu except after races 4, 8 and 12. NG+ allows any cup order. Clearing progress can reset a run. Stunt Arena resets on a new load.
 
@@ -31,7 +37,8 @@ The tested 23.1030a1 executable has SHA-256 `2BE6A4D343F3EAD02BB40CE9FD2A707193C
 With one instance of RVGL 23.1030a1 open, run `.\Test-AutoSplitter.ps1 -LiveSplitDirectory 'C:\LiveSplit'` in Windows PowerShell 5.1 from this repository, adjusting the path. The test uses LiveSplit 1.8.37's ASL engine and simulates transitions on copies of a game snapshot. It does not write to RVGL.
 
 <details>
-<summary>Original upstream instructions and address-finding notes</summary>
+<summary>Original instructions and address-finding notes</summary>
+
 ## What's this?
 It's an autosplitter, which generalizes splits, making it even and fair to everyone. It also has a load remover to also prevent people with better hardware to save extra time from loads.
 ## How does this work?
