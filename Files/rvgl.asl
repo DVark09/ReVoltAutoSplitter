@@ -1,33 +1,52 @@
-// Autosplitter for RVGL version 20.0930a
-// Made by DVark09
-state ("rvgl")
+// Re-Volt / RVGL Win64. Original autosplitter by DVark09.
+state ("rvgl", "23.1030a1")
 {
-	byte Loading : 0x12D6FCD; //Bool, shows if the game is loading
-	int stuntStars : 0xB40450; //Counts the stars taken from stunt arena DONE
-	int stuntMax: 0xA8E2724; //Stores the maximum star count in the currently open arena. Useful for custom arenas but works fine with the stock arena aswell. DONE
-	int championshipLapCounter: 0x2E1538; //Indicated the max laps on championships and on regualar races aswell DONE
-	int lapCounter: 0xA8ED8A0; //Indicates the number of laps you completed. Starts from 0 DONE
-	byte folder: 0xB3CA9C; //Indicates if the user is in main menu DONE
-	//Folder examples: (BYTE!)
-	// Menu: 0
-	// NHood1: 110
-	// SM2: 109
-	// Botanical: 103
-	byte Nhood1: 0x25BDD8; // These below are definitions for the progress table for each map. Max value is 63, min value is 0. Addresses are in this order exaclty. DONE
-	byte SM2: 0x25BE50;
-	byte MS2: 0x25BEC8;
-	byte BG: 0x25BF40;
-	byte Roof: 0x25BFB8;
-	byte TW1: 0x25C030;
-	byte GT1: 0x25C0A8;
-	byte TW2: 0x25C120;
-	byte Nhood2: 0x25C198;
-	byte TT1: 0x25C210;
-	byte MS1: 0x25C288;
-	byte SM1: 0x25C300;
-	byte GT2: 0x25C378;
-	byte TT2: 0x25C3F0;
+	byte Loading : 0x12D906D;
+	int stuntStars : 0xB424F0;
+	int stuntMax : 0xA8E47C4;
+	int championshipLapCounter : 0x2E34D8;
+	int lapCounter : 0xA8EF940;
+	byte folder : 0xB3EB40;
+	byte Nhood1 : 0x25FE78;
+	byte SM2 : 0x25FEF0;
+	byte MS2 : 0x25FF68;
+	byte BG : 0x25FFE0;
+	byte Roof : 0x260058;
+	byte TW1 : 0x2600D0;
+	byte GT1 : 0x260148;
+	byte TW2 : 0x2601C0;
+	byte Nhood2 : 0x260238;
+	byte TT1 : 0x2602B0;
+	byte MS1 : 0x260328;
+	byte SM1 : 0x2603A0;
+	byte GT2 : 0x260418;
+	byte TT2 : 0x260490;
 }
+
+state ("rvgl", "21.0930a")
+{
+	byte Loading : 0x12D6FCD;
+	int stuntStars : 0xB40450;
+	int stuntMax : 0xA8E2724;
+	int championshipLapCounter : 0x2E1538;
+	int lapCounter : 0xA8ED8A0;
+	byte folder : 0xB3CA9C;
+	byte Nhood1 : 0x25BDD8;
+	byte SM2 : 0x25BE50;
+	byte MS2 : 0x25BEC8;
+	byte BG : 0x25BF40;
+	byte Roof : 0x25BFB8;
+	byte TW1 : 0x25C030;
+	byte GT1 : 0x25C0A8;
+	byte TW2 : 0x25C120;
+	byte Nhood2 : 0x25C198;
+	byte TT1 : 0x25C210;
+	byte MS1 : 0x25C288;
+	byte SM1 : 0x25C300;
+	byte GT2 : 0x25C378;
+	byte TT2 : 0x25C3F0;
+}
+
 startup
 {
 	settings.Add("AllCups", true, "All Cups");
@@ -35,129 +54,93 @@ startup
 	settings.Add("100%", false, "100%");
 	settings.Add("NG+", false, "NG+", "AllCups");
 }
+
 init
 {
-	vars.split=0; //Important for knowing where are you currently in the run to avoid double splitting at the end of cups on 100%.
-	//Setting up the check criteria for 100% (comparing each row in the progress table by reffering it with its name):
-	vars.mapNames = new List<string> { "Nhood1", "SM2", "MS2", "BG", "Roof", "TW1", "GT1", "TW2", "Nhood2", "TT1", "MS1", "SM1", "GT2", "TT2" };
-}
-start
-{
-	if(current.Loading==0 && old.Loading==1 && current.folder!=0) //Checks if any type of race loaded in
-	{
-		vars.split=0;
-		return true;
-	}
-}
-update
-{
-}
-split
-{
-	if(settings["100%"])
-	{
-		if(current.Nhood1>=32 && old.Nhood1<32 || current.GT1>=32 && old.GT1<32 || current.Nhood2>=32 && old.Nhood2<32 || current.SM1>=32 && old.SM1<32) //Checks if you're not at the and of any cup(avoids double splitting)
-		{}//does nothing
-		else
-		{
-			var c = current as IDictionary<String, Object>;
-			var o = old as IDictionary<String, Object>;
-			foreach(string map in vars.mapNames)
-			{    
-				if((byte) c[map]>(byte) o[map]) //Splits if the progress table gets added a progress
-				{
-					vars.split+=1;
-					return true;
-				}
-			}
-		}
-		if(current.stuntStars==20 && old.stuntStars==19)
-		{
-			vars.split+=1;
-			return true;
-		}
-	}
-	if(settings["100%"] || settings["AllCups"])
-	{
-		if(settings["NG+"])
-		{
-			if(current.lapCounter==current.championshipLapCounter && current.lapCounter!=old.lapCounter) //Race has been finished, the right condition is to prevent it from triggering multiple times
-			{
-				vars.split+=1;
-				return true;
-			}
-		}
-		else
-		{
-			if(current.championshipLapCounter==1)
-			{
-				//does nothing, only applies when doing single races in 100% (to avoid double splitting)
-			}
-			else
-			{
-			if(current.lapCounter==current.championshipLapCounter && current.lapCounter!=old.lapCounter) //Race has been finished, the right condition is to prevent it from triggering multiple times
-			{
-					vars.split+=1;
-					return true;
-			}
-			}
-		}
-	}
-	if(settings["StuntArena"])
-	{
-		if(current.stuntStars==current.stuntMax && current.stuntStars!=0)
-		{
-			return true;
-		}
-	}
-}
-isLoading
-{
-	if(current.Loading==1)
-	{
-		return true;
-	}
+	// Match the mapped image size, not the file length.
+	int size = modules.First().ModuleMemorySize;
+	vars.supported = true;
+	if (size == 0xAAC1000) version = "23.1030a1";
+	else if (size == 0xAAC3000) version = "21.0930a";
 	else
 	{
-		return false;
+		vars.supported = false;
+		print("Unsupported RVGL image size: " + size.ToString("X"));
+	}
+	vars.split = 0;
+	vars.mapNames = new List<string> { "Nhood1", "SM2", "MS2", "BG", "Roof", "TW1", "GT1", "TW2", "Nhood2", "TT1", "MS1", "SM1", "GT2", "TT2" };
+}
+
+update
+{
+	return vars.supported;
+}
+
+start
+{
+	if (old.Loading == 1 && current.Loading == 0 && current.folder != 0)
+	{
+		vars.split = 0;
+		return true;
 	}
 }
+
+isLoading
+{
+	return current.Loading == 1;
+}
+
+split
+{
+	if (current.Loading != 0 || current.folder == 0) return false;
+
+	if (settings["100%"])
+	{
+		// Cup awards also update the progress table. Count the race finish only.
+		bool cupAward = (old.Nhood1 < 32 && current.Nhood1 >= 32)
+					 || (old.GT1 < 32 && current.GT1 >= 32)
+					 || (old.Nhood2 < 32 && current.Nhood2 >= 32)
+					 || (old.SM1 < 32 && current.SM1 >= 32);
+		if (!cupAward)
+		{
+			var c = (IDictionary<string, object>)current;
+			var o = (IDictionary<string, object>)old;
+			foreach (string map in vars.mapNames)
+				if ((byte)c[map] > (byte)o[map]) return true;
+		}
+		if (old.stuntStars == 19 && current.stuntStars == 20) return true;
+	}
+
+	// One-lap 100% races are already covered by the progress table.
+	if ((settings["100%"] || settings["AllCups"])
+		&& current.championshipLapCounter > (settings["NG+"] ? 0 : 1)
+		&& old.lapCounter < current.lapCounter
+		&& current.lapCounter == current.championshipLapCounter)
+	{
+		vars.split++;
+		return true;
+	}
+
+	if (settings["StuntArena"])
+	{
+		int target = current.stuntMax;
+		return target > 0 && old.stuntStars < target && current.stuntStars == target;
+	}
+	return false;
+}
+
 reset
 {
-	if(settings["100%"] || settings["AllCups"])
+	if (settings["100%"] || settings["AllCups"])
 	{
-		if(settings["AllCups"])
-		{
-			if(settings["NG+"])
-			{
-				//no auto reset for NG+ due to any cup order
-			}
-			else
-			{
-				if(current.folder==0)
-				{
-					if(vars.split!=4 && vars.split!=8 && vars.split!=12)
-					{
-						return true;
-					}
-				}
-			}
-		}
-		var c = current as IDictionary<String, Object>;
-		var o = old as IDictionary<String, Object>;
-        foreach(string map in vars.mapNames)
-        {    
-			if((byte) c[map]<(byte) o[map]) //Resets if the progress table gets reset
-			{
-				return true;
-			}
-        }
-	}
-	if(settings["StuntArena"])
-	{
-		if(current.Loading==1) //Simple check for quitting the race
-		{
+		if (!settings["100%"] && settings["AllCups"] && !settings["NG+"]
+			&& current.folder == 0 && vars.split != 4 && vars.split != 8 && vars.split != 12)
 			return true;
-		}
+
+		var c = (IDictionary<string, object>)current;
+		var o = (IDictionary<string, object>)old;
+		foreach (string map in vars.mapNames)
+			if ((byte)c[map] < (byte)o[map]) return true;
 	}
+	return settings["StuntArena"] && current.Loading == 1;
 }
