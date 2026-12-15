@@ -57,6 +57,7 @@ startup
 
 init
 {
+	// Select offsets by the size of rvgl.exe in memory.
 	int size = modules.First().ModuleMemorySize;
 	vars.supported = true;
 	if (size == 0xAAC1000) version = "23.1030a1";
@@ -77,6 +78,7 @@ update
 
 start
 {
+	// The menu also loads, but its track folder is empty.
 	if (old.Loading == 1 && current.Loading == 0 && current.folder != 0)
 	{
 		vars.split = 0;
@@ -95,6 +97,7 @@ split
 
 	if (settings["100%"])
 	{
+		// Crossing 32 on these tracks marks a cup award. The race finish already counts.
 		bool cupAward = (old.Nhood1 < 32 && current.Nhood1 >= 32)
 					 || (old.GT1 < 32 && current.GT1 >= 32)
 					 || (old.Nhood2 < 32 && current.Nhood2 >= 32)
@@ -109,6 +112,7 @@ split
 		if (old.stuntStars == 19 && current.stuntStars == 20) return true;
 	}
 
+	// Only NG+ counts one-lap finishes here. In 100%, progress triggers the split.
 	if ((settings["100%"] || settings["AllCups"])
 		&& current.championshipLapCounter > (settings["NG+"] ? 0 : 1)
 		&& old.lapCounter < current.lapCounter
@@ -121,6 +125,7 @@ split
 	if (settings["StuntArena"])
 	{
 		int target = current.stuntMax;
+		// Split once when the count first reaches the target.
 		return target > 0 && old.stuntStars < target && current.stuntStars == target;
 	}
 	return false;
@@ -130,6 +135,7 @@ reset
 {
 	if (settings["100%"] || settings["AllCups"])
 	{
+		// All Cups returns to the menu after races 4, 8 and 12.
 		if (!settings["100%"] && settings["AllCups"] && !settings["NG+"]
 			&& current.folder == 0 && vars.split != 4 && vars.split != 8 && vars.split != 12)
 			return true;

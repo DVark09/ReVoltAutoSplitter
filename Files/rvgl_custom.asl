@@ -23,6 +23,7 @@ startup
 
 init
 {
+	// Select offsets by the size of rvgl.exe in memory.
 	int size = modules.First().ModuleMemorySize;
 	vars.supported = true;
 	if (size == 0xAAC1000) version = "23.1030a1";
@@ -41,6 +42,7 @@ update
 
 start
 {
+	// The menu also loads, but its track folder is empty.
 	if (old.Loading == 1 && current.Loading == 0 && current.folder != 0)
 	{
 		return true;
@@ -58,7 +60,9 @@ split
 
 	if (settings["StuntArena"])
 	{
+		// Max-1 ends the run one star early (e.g. 19 of 20).
 		int target = current.stuntMax - (settings["1less"] ? 1 : 0);
+		// Split once when the count first reaches the target.
 		return target > 0 && old.stuntStars < target && current.stuntStars == target;
 	}
 	return false;
