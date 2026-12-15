@@ -1,4 +1,4 @@
-// Re-Volt / RVGL Win64. Original autosplitter by DVark09.
+// Made by DVark09
 state ("rvgl", "23.1030a1")
 {
 	byte Loading : 0x12D906D;
@@ -57,7 +57,6 @@ startup
 
 init
 {
-	// Match the mapped image size, not the file length.
 	int size = modules.First().ModuleMemorySize;
 	vars.supported = true;
 	if (size == 0xAAC1000) version = "23.1030a1";
@@ -96,7 +95,6 @@ split
 
 	if (settings["100%"])
 	{
-		// Cup awards also update the progress table. Count the race finish only.
 		bool cupAward = (old.Nhood1 < 32 && current.Nhood1 >= 32)
 					 || (old.GT1 < 32 && current.GT1 >= 32)
 					 || (old.Nhood2 < 32 && current.Nhood2 >= 32)
@@ -111,7 +109,6 @@ split
 		if (old.stuntStars == 19 && current.stuntStars == 20) return true;
 	}
 
-	// One-lap 100% races are already covered by the progress table.
 	if ((settings["100%"] || settings["AllCups"])
 		&& current.championshipLapCounter > (settings["NG+"] ? 0 : 1)
 		&& old.lapCounter < current.lapCounter

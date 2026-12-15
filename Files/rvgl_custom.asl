@@ -1,4 +1,4 @@
-// Re-Volt / RVGL Win64. Original autosplitter by DVark09.
+// Made by DVark09
 state ("rvgl", "23.1030a1")
 {
 	byte Loading : 0x12D906D;
@@ -23,7 +23,6 @@ startup
 
 init
 {
-	// Match the mapped image size, not the file length.
 	int size = modules.First().ModuleMemorySize;
 	vars.supported = true;
 	if (size == 0xAAC1000) version = "23.1030a1";
