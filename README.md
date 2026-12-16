@@ -75,6 +75,6 @@ Repeat this process for every address until you have changed every variable's po
 After this, you can issue a pull request with your updated version.
 
 ## I have a question...
-Contact me on Discord: DVark09#7856
+Contact me on Discord: herrdoktorspankoflex
 
 Any ideas/questions are appreciated!
