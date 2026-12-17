@@ -33,9 +33,9 @@ No need for scriptable auto splitter in the layout anymore!
 ![alt text](https://dani30868.s-ul.eu/YzQRQigq)
 
 ## Known issues
-The autosplitter only works with a 64 bit version of Windows 10 and a 64 bit version of rvgl! To see which is the latest supported version check the discord server's welcome channel.
+The autosplitter only works with a 64 bit version of Windows 10/Windows 11 and a 64 bit version of rvgl! To see which is the latest supported version check the discord server's welcome channel, or check under github Releases tab in this repo.
 
-Another known issue seems to be with the location of livesplit. The common download folder of W10 (C:\users\username\Downloads\...) might break the autosplitter so either try running Livesplit as an Administrator or move the folder out of your downloads folder.
+Another known issue seems to be with the location of livesplit. The common download folder of W10/W11 (C:\users\username\Downloads\...) might break the autosplitter so either try running Livesplit as an Administrator or move the folder out of your downloads folder.
 
 If you seem to have an issue that isn't realated to these, download DebugView from here and send me a screenshot of it (after launching livesplit and rvgl): https://docs.microsoft.com/en-us/sysinternals/downloads/debugview
 
